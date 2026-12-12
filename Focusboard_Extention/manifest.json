@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Focus Dashboard",
+  "version": "1.0.0",
+  "description": "A minimal, personalized productivity dashboard replacing Chrome's New Tab page.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "storage",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "blocked.html"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ],
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  }
+}

@@ -1,0 +1,173 @@
+.blocked-page {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  color: var(--color-text-primary);
+  text-align: center;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.blocked-page__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 22% 24%, rgba(56, 189, 248, 0.24), transparent 46%),
+    radial-gradient(circle at 80% 22%, rgba(129, 140, 248, 0.22), transparent 44%),
+    radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.16), transparent 52%),
+    linear-gradient(150deg, #070b16 0%, #0f172a 52%, #131c38 100%);
+}
+
+.blocked-page__aura {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(56, 189, 248, 0.24),
+    inset 0 0 80px rgba(14, 165, 233, 0.14);
+}
+
+.blocked-card {
+  width: 100%;
+  max-width: 40rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.45rem;
+  padding: clamp(2rem, 5vw, 3.25rem) clamp(1.5rem, 4vw, 2.75rem);
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(10, 15, 30, 0.62);
+  backdrop-filter: blur(24px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 28px 64px rgba(0, 0, 0, 0.5);
+  animation: blocked-card-enter 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.blocked-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.38rem 0.9rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  background: rgba(8, 47, 73, 0.6);
+  color: #e0f2fe;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.22);
+}
+
+.blocked-card__dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 9999px;
+  background: var(--color-accent);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.95);
+}
+
+.blocked-card__quote {
+  margin: 0;
+  font-size: clamp(1.65rem, 3.4vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #f8fafc;
+  text-shadow: 0 3px 22px rgba(0, 0, 0, 0.45);
+}
+
+.blocked-card__context {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.975rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.blocked-card__domain {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.68rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  background: rgba(239, 68, 68, 0.14);
+  color: #fecaca;
+  font-weight: 600;
+  font-size: 0.9rem;
+  word-break: break-all;
+}
+
+.blocked-card__actions {
+  margin-top: 0.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.blocked-card__return-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.78rem 1.55rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(125, 211, 252, 0.58);
+  background: linear-gradient(
+    135deg,
+    rgba(14, 165, 233, 0.36) 0%,
+    rgba(99, 102, 241, 0.34) 100%
+  );
+  color: #f0f9ff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 12px 28px rgba(14, 165, 233, 0.22);
+  transition: transform 160ms ease, box-shadow 160ms ease,
+    border-color 160ms ease, background 160ms ease;
+}
+
+.blocked-card__return-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(186, 230, 253, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 16px 34px rgba(56, 189, 248, 0.34);
+}
+
+.blocked-card__return-btn:active {
+  transform: translateY(0);
+}
+
+@keyframes blocked-card-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blocked-card {
+    animation: none;
+  }
+}
