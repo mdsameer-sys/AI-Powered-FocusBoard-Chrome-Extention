@@ -191,21 +191,29 @@ focused and verifiable.
 
 ## Install FocusBoard in Chrome
 
-You can install the production build using the `dist/` folder. You do
-not need Node.js or development tools to load the built extension.
+The repository contains the extension source code; the generated `dist/`
+folder is not included. Build it once before loading the extension. You
+need Node.js and npm for this step.
 
-1.  Download or extract the project.
-2.  Make sure the `dist/` folder contains `manifest.json` directly
-    inside it.
+1.  Clone or download this repository.
+2.  Open a terminal at the repository root and run:
+
+    ``` bash
+    cd Focusboard_Extention
+    npm ci
+    npm run build
+    ```
+
 3.  Open Google Chrome and navigate to `chrome://extensions`.
 4.  Enable **Developer mode** using the toggle in the top-right corner.
 5.  Select **Load unpacked**.
-6.  Choose the project's **`dist/` folder**.
+6.  Choose **`Focusboard_Extention/dist/`**. It contains `manifest.json`
+    directly inside it after the build.
 7.  Open a new Chrome tab. FocusBoard should now appear.
 
 > **Tip:** If Chrome reports that the manifest cannot be found, make
-> sure you selected the `dist/` folder itself---not the project root or
-> a parent folder.
+> sure you selected the `dist/` folder itself---not the repository root
+> or the `Focusboard_Extention/` source folder.
 
 ------------------------------------------------------------------------
 
@@ -218,11 +226,12 @@ not need Node.js or development tools to load the built extension.
 
 ### Setup
 
-Clone or download the repository, then open a terminal in the project
-directory.
+Clone or download the repository, then open a terminal at the repository
+root and enter the extension project directory:
 
 ``` bash
-npm install
+cd Focusboard_Extention
+npm ci
 ```
 
 ### Run the Tests
