@@ -114,6 +114,7 @@ The repository contains the extension source code; the generated `dist/` folder 
 2. Open a terminal at the repository root and run:
 
    ```bash
+   cd Focusboard_Extention
    npm ci
    npm run build
    ```
@@ -121,10 +122,10 @@ The repository contains the extension source code; the generated `dist/` folder 
 3. Open Google Chrome and navigate to `chrome://extensions`.
 4. Enable **Developer mode** using the toggle in the top-right corner.
 5. Select **Load unpacked**.
-6. Choose the generated **`dist/`** folder (it contains `manifest.json` directly inside it after the build).
+6. Choose **`Focusboard_Extention/dist/`** (it contains `manifest.json` directly inside it after the build).
 7. Open a new Chrome tab. FocusBoard should now appear.
 
-> **Tip:** If Chrome reports that the manifest cannot be found, make sure you selected the **`dist/`** folder itself—not the repository root folder.
+> **Tip:** If Chrome reports that the manifest cannot be found, make sure you selected the **`dist/`** folder itself—not the repository root or `Focusboard_Extention/` source folder.
 
 ---
 
@@ -137,11 +138,14 @@ The repository contains the extension source code; the generated `dist/` folder 
 
 ### Setup
 
-Clone or download the repository, then open a terminal at the repository root:
+Clone or download the repository, then open a terminal at the repository root and enter the extension project directory:
 
 ```bash
+cd Focusboard_Extention
 npm ci
 ```
+
+Run the following test and build commands from inside `Focusboard_Extention/`.
 
 ### Run the Tests
 
@@ -186,26 +190,22 @@ Website blocking uses Chrome's Manifest V3 `declarativeNetRequest` capability. T
 
 ```text
 AI-Powered-FocusBoard-Chrome-Extention/
-├── public/
-│   └── icons/
-├── src/
-│   ├── components/
-│   ├── hooks/
-│   ├── pages/
-│   ├── services/
-│   └── styles/
-├── tests/
-├── background.js
-├── blocked.html
-├── index.html
-├── manifest.json
-├── package.json
-├── vite.config.js
-├── FocusBoard_PRD.md
-├── tasks.md
-└── dist/                # Generated locally via `npm run build`
-    ├── manifest.json
-    └── ...
+├── Extention_Wallpaper.jpg
+├── Focusboard_Extention/
+│   ├── public/
+│   │   └── icons/
+│   ├── src/
+│   ├── tests/
+│   ├── background.js
+│   ├── blocked.html
+│   ├── index.html
+│   ├── manifest.json
+│   ├── package.json
+│   ├── vite.config.js
+│   └── dist/            # Generated locally via `npm run build`
+│       ├── manifest.json
+│       └── ...
+└── README.md
 ```
 
 ---
